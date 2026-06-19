@@ -1,0 +1,264 @@
+lib\\models\negocio_model.dart:15:  final List<Producto> productos;
+lib\\models\negocio_model.dart:29:    this.productos = const [],
+lib\\models\negocio_model.dart:33:    final productosRaw = json['productos'] as List? ?? json['products'] as List?;
+lib\\models\negocio_model.dart:34:    final productosLista = productosRaw != null
+lib\\models\negocio_model.dart:35:        ? productosRaw
+lib\\models\negocio_model.dart:74:      productos: productosLista,
+lib\\models\negocio_model.dart:94:    final productosRaw = map['productos'] ?? map['products'];
+lib\\models\negocio_model.dart:95:    final productos = <Producto>[];
+lib\\models\negocio_model.dart:96:    if (productosRaw is List) {
+lib\\models\negocio_model.dart:97:      for (final item in productosRaw) {
+lib\\models\negocio_model.dart:101:            productos.add(Producto.fromMap(item, id));
+lib\\models\negocio_model.dart:119:      productos: productos,
+lib\\models\negocio_model.dart:135:    List<Producto>? productos,
+lib\\models\negocio_model.dart:149:      productos: productos ?? this.productos,
+lib\\models\producto_model.dart:40:    final imageList = map['imagenes'] is List
+lib\\models\producto_model.dart:41:        ? List<Map<String, dynamic>>.from((map['imagenes'] as List).map(
+lib\\models\producto_model.dart:53:    final idImagenPrincipal = map['id_imagen_principal'];
+lib\\providers\products_provider.dart:13:  List _misProductos = [];
+lib\\providers\products_provider.dart:16:  List get misProductos => _misProductos;
+lib\\providers\products_provider.dart:19:  /// RF03: Obtener todos los productos del comerciante autenticado
+lib\\providers\products_provider.dart:28:      final response = await _api.dio.get('/productos');
+lib\\providers\products_provider.dart:31:        _misProductos = response.data['data'];
+lib\\providers\products_provider.dart:34:      print('Error al obtener productos: $e');
+lib\\providers\products_provider.dart:101:      print('🌐 [createProduct] URL: ${_api.dio.options.baseUrl}/productos');
+lib\\providers\products_provider.dart:104:        '/productos',
+lib\\providers\products_provider.dart:120:        _misProductos.add(response.data['data']);
+lib\\providers\products_provider.dart:147:    _misProductos.add(producto);
+lib\\providers\products_provider.dart:163:      // Para una actualización limpia de datos, mandamos el JSON plano al endpoint PUT
+lib\\providers\products_provider.dart:167:      final response = await _api.dio.put(
+lib\\providers\products_provider.dart:168:        '/productos/$id',
+lib\\providers\products_provider.dart:189:        final index = _misProductos.indexWhere((p) => p['id'] == id);
+lib\\providers\products_provider.dart:191:          _misProductos[index] = response.data['data'];
+lib\\providers\products_provider.dart:210:        '/productos/$id',
+lib\\providers\products_provider.dart:221:        _misProductos.removeWhere((p) => p['id'] == id);
+lib\\providers\product_provider.dart:10:  List<Producto> _productos = [];
+lib\\providers\product_provider.dart:12:  List<Producto> _productosFiltrados = [];
+lib\\providers\product_provider.dart:15:  List<Producto> _productosRecomendados = [];
+lib\\providers\product_provider.dart:21:  bool _cargandoProductos = false;
+lib\\providers\product_provider.dart:28:  String? _errorProductos;
+lib\\providers\product_provider.dart:34:  List<Producto> get productos => _productos;
+lib\\providers\product_provider.dart:36:  List<Producto> get productosFiltrados => _productosFiltrados;
+lib\\providers\product_provider.dart:39:  List<Producto> get productosRecomendados => _productosRecomendados;
+lib\\providers\product_provider.dart:45:  bool get cargandoProductos => _cargandoProductos;
+lib\\providers\product_provider.dart:52:  String? get errorProductos => _errorProductos;
+lib\\providers\product_provider.dart:77:      cargarProductosRecomendados(categoriaId: _categoriaSeleccionadaId),
+lib\\providers\product_provider.dart:139:    await cargarProductosRecomendados(categoriaId: categoriaId);
+lib\\providers\product_provider.dart:142:  Future<void> cargarProductosRecomendados({int? categoriaId}) async {
+lib\\providers\product_provider.dart:151:      _productosRecomendados = await _apiService.obtenerCatalogoPublico(idCategoria: categoriaId);
+lib\\providers\product_provider.dart:154:      debugPrint('❌ Error en ProductProvider al cargar productos recomendados: $e');
+lib\\providers\product_provider.dart:155:      _productosRecomendados = [];
+lib\\providers\product_provider.dart:156:      _errorRecomendados = 'No se pudieron cargar los productos recomendados.';
+lib\\providers\product_provider.dart:164:  Future<void> cargarProductosPorCategoria(String categoriaId) async {
+lib\\providers\product_provider.dart:165:    if (_cargandoProductos) return;
+lib\\providers\product_provider.dart:167:    _cargandoProductos = true;
+lib\\providers\product_provider.dart:168:    _errorProductos = null;
+lib\\providers\product_provider.dart:173:      _productos = await _apiService.obtenerProductosPorCategoria(categoriaId);
+lib\\providers\product_provider.dart:174:      _productosFiltrados = _productos;
+lib\\providers\product_provider.dart:175:      _errorProductos = null;
+lib\\providers\product_provider.dart:177:      debugPrint('❌ Error en ProductProvider al cargar productos por categoría: $e');
+lib\\providers\product_provider.dart:178:      _productos = [];
+lib\\providers\product_provider.dart:179:      _productosFiltrados = [];
+lib\\providers\product_provider.dart:180:      _errorProductos = 'No se pudieron cargar los productos de esta categoría.';
+lib\\providers\product_provider.dart:182:      _cargandoProductos = false;
+lib\\providers\product_provider.dart:188:  Future<void> cargarProductosPorComercio(String comercianteId) async {
+lib\\providers\product_provider.dart:189:    if (_cargandoProductos) return;
+lib\\providers\product_provider.dart:191:    _cargandoProductos = true;
+lib\\providers\product_provider.dart:192:    _errorProductos = null;
+lib\\providers\product_provider.dart:197:      _productos = await _apiService.obtenerProductosPorComercio(comercianteId);
+lib\\providers\product_provider.dart:198:      _productosFiltrados = _productos;
+lib\\providers\product_provider.dart:199:      _errorProductos = null;
+lib\\providers\product_provider.dart:201:      debugPrint('❌ Error en ProductProvider al cargar productos del comercio: $e');
+lib\\providers\product_provider.dart:202:      _productos = [];
+lib\\providers\product_provider.dart:203:      _productosFiltrados = [];
+lib\\providers\product_provider.dart:204:      _errorProductos = 'No se pudieron cargar los productos del comercio seleccionado.';
+lib\\providers\product_provider.dart:206:      _cargandoProductos = false;
+lib\\providers\product_provider.dart:212:  void filtrarProductos(String query) {
+lib\\providers\product_provider.dart:214:      _productosFiltrados = _productos;
+lib\\providers\product_provider.dart:216:      _productosFiltrados = _productos
+lib\\providers\product_provider.dart:225:  Future<void> buscarProductos(String query) async {
+lib\\providers\product_provider.dart:234:      _productosFiltrados = await _apiService.buscarProductos(query);
+lib\\providers\product_provider.dart:237:      debugPrint('❌ Error en ProductProvider al buscar productos: $e');
+lib\\providers\product_provider.dart:238:      _productosFiltrados = [];
+lib\\providers\product_provider.dart:239:      _errorBusqueda = 'No se pudo buscar productos. Intenta nuevamente.';
+lib\\providers\product_provider.dart:301:        _actualizarProductoEnListas(updatedProduct);
+lib\\providers\product_provider.dart:323:    _actualizarProductoEnListas(updatedProduct);
+lib\\providers\product_provider.dart:327:      await _apiService.actualizarProducto(producto.id, {
+lib\\providers\product_provider.dart:343:  void _actualizarProductoEnListas(Producto updatedProduct) {
+lib\\providers\product_provider.dart:344:    _replaceProductInList(_productos, updatedProduct);
+lib\\providers\product_provider.dart:345:    _replaceProductInList(_productosFiltrados, updatedProduct);
+lib\\providers\product_provider.dart:347:    _replaceProductInList(_productosRecomendados, updatedProduct);
+lib\\providers\product_provider.dart:351:    _productos = [];
+lib\\providers\product_provider.dart:352:    _productosFiltrados = [];
+lib\\providers\product_provider.dart:356:    _productosRecomendados = [];
+lib\\providers\product_provider.dart:360:    _errorProductos = null;
+lib\\screens\auth\login_page.dart:78:        print('🏪 Cargando productos del comerciante...');
+lib\\screens\auth\login_page.dart:155:                  keyboardType: TextInputType.emailAddress,
+lib\\screens\auth\register_page.dart:114:                  keyboardType: TextInputType.emailAddress,
+lib\\screens\auth\register_page.dart:125:                  keyboardType: TextInputType.phone,
+lib\\screens\auth\register_page.dart:182:                    decoration: InputDecoration(
+lib\\screens\auth\register_page.dart:184:                      border: OutlineInputBorder(
+lib\\screens\checkout_page.dart:68:        const SnackBar(content: Text('El carrito está vacío. Agrega productos antes de pagar.')),
+lib\\screens\checkout_page.dart:367:                                Text('Total productos', style: TextStyle(color: Colors.grey[700])),
+lib\\screens\checkout_page.dart:411:                          decoration: InputDecoration(
+lib\\screens\checkout_page.dart:415:                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+lib\\screens\checkout_page.dart:416:                            focusedBorder: OutlineInputBorder(
+lib\\screens\checkout_page.dart:421:                          keyboardType: TextInputType.streetAddress,
+lib\\screens\client\business_detail_page.dart:32:    await context.read<ProductProvider>().cargarProductosPorComercio(widget.negocio.uid);
+lib\\screens\client\business_detail_page.dart:40:    final productos = provider.productos;
+lib\\screens\client\business_detail_page.dart:132:              'Productos del comercio',
+lib\\screens\client\business_detail_page.dart:138:            else if (productos.isEmpty)
+lib\\screens\client\business_detail_page.dart:148:                  'No se encontraron productos para este comercio aún. Vuelve más tarde.',
+lib\\screens\client\business_detail_page.dart:162:                itemCount: productos.length,
+lib\\screens\client\business_detail_page.dart:164:                  final producto = productos[index];
+lib\\screens\client\business_detail_page.dart:251:                              'Ya tienes productos en el carrito de otro comercio.\n\n'
+lib\\screens\client\business_detail_page.dart:267:                                      content: const Text('Carrito reiniciado con productos de este comercio'),
+lib\\screens\client\cart_page.dart:95:                      // Volver a la pestaña de inicio o productos
+lib\\screens\client\cart_page.dart:347:                  decoration: InputDecoration(
+lib\\screens\client\cart_page.dart:350:                    border: OutlineInputBorder(
+lib\\screens\client\cart_page.dart:607:            'El pedido solo puede contener productos de un comercio.',
+lib\\screens\client\cart_page.dart:621:          content: Text('Hay productos sin stock suficiente.'),
+lib\\screens\client\delivery_rating_page.dart:149:                  decoration: InputDecoration(
+lib\\screens\client\delivery_rating_page.dart:150:                    border: OutlineInputBorder(
+lib\\screens\client\delivery_rating_page.dart:260:                  decoration: InputDecoration(
+lib\\screens\client\delivery_rating_page.dart:262:                    border: OutlineInputBorder(
+lib\\screens\client\delivery_rating_page.dart:266:                    focusedBorder: OutlineInputBorder(
+lib\\screens\client\home_page_client.dart:120:            const MerchantProductsPage(), // Pestaña 5: Productos (para comerciante)
+lib\\screens\client\home_page_client.dart:171:                  label: 'Productos',
+lib\\screens\client\home_page_client.dart:233:                    label: 'Productos',
+lib\\screens\client\home_page_client.dart:291:        const SnackBar(content: Text('El carrito está vacío. Agrega productos antes de continuar.')),
+lib\\screens\client\home_page_client.dart:445:                decoration: const InputDecoration(
+lib\\screens\client\home_page_client.dart:446:                  border: OutlineInputBorder(),
+lib\\screens\client\home_page_client.dart:710:        final recomendados = productProvider.productosRecomendados;
+lib\\screens\client\home_page_client.dart:764:                  _buildSectionHeader('Productos recomendados', () => setState(() => _selectedIndex = 1)),
+lib\\screens\client\home_page_client.dart:778:                        'No hay productos recomendados disponibles en este momento.',
+lib\\screens\client\home_page_client.dart:846:                    negocio.descripcion ?? 'Comercio con productos frescos y rápidos.',
+lib\\screens\client\home_page_client.dart:925:            'Administra tus productos y revisa tus pedidos desde las secciones correspondientes.',
+lib\\screens\client\home_page_client.dart:1000:    final recomendados = context.watch<ProductProvider>().productosRecomendados;
+lib\\screens\client\home_page_client.dart:1005:          ? const Center(child: Text('No hay productos para mostrar.'))
+lib\\screens\client\home_page_client.dart:1015:                    // Navegar a la lista de productos o detalle según prefieras
+lib\\screens\client\home_page_client.dart:1102:        decoration: InputDecoration(
+lib\\screens\client\home_page_client.dart:1105:          border: InputBorder.none,
+lib\\screens\client\order_rating_page.dart:141:                // ID del Pedido (input field)
+lib\\screens\client\order_rating_page.dart:150:                  decoration: InputDecoration(
+lib\\screens\client\order_rating_page.dart:151:                    border: OutlineInputBorder(
+lib\\screens\client\order_rating_page.dart:195:                  decoration: InputDecoration(
+lib\\screens\client\order_rating_page.dart:197:                    border: OutlineInputBorder(
+lib\\screens\client\order_rating_page.dart:201:                    focusedBorder: OutlineInputBorder(
+lib\\screens\client\products_list_page.dart:30:      if (provider.categorias.isEmpty || provider.productosRecomendados.isEmpty) {
+lib\\screens\client\products_list_page.dart:47:      context.read<ProductProvider>().filtrarProductos(_searchController.text);
+lib\\screens\client\products_list_page.dart:57:          'Explorar Productos',
+lib\\screens\client\products_list_page.dart:94:              decoration: InputDecoration(
+lib\\screens\client\products_list_page.dart:102:                          context.read<ProductProvider>().filtrarProductos('');
+lib\\screens\client\products_list_page.dart:106:                border: InputBorder.none,
+lib\\screens\client\products_list_page.dart:164:                    provider.cargarProductosPorCategoria(cat.id);
+lib\\screens\client\products_list_page.dart:193:        final products = productProvider.productosFiltrados.isNotEmpty
+lib\\screens\client\products_list_page.dart:194:            ? productProvider.productosFiltrados
+lib\\screens\client\products_list_page.dart:195:            : productProvider.productosRecomendados;
+lib\\screens\client\products_list_page.dart:237:                          : 'Solo puedes agregar productos del mismo comercio y con stock disponible',
+lib\\screens\client\products_list_page.dart:424:                                            : 'Solo puedes agregar productos del mismo comercio y con stock disponible',
+lib\\screens\client\products_list_page.dart:498:                    decoration: InputDecoration(
+lib\\screens\client\products_list_page.dart:500:                      border: OutlineInputBorder(
+lib\\screens\client\profile_page.dart:221:            keyboardType: TextInputType.phone,
+lib\\screens\client\profile_page.dart:338:                      decoration: InputDecoration(
+lib\\screens\client\profile_page.dart:340:                        border: OutlineInputBorder(
+lib\\screens\cliente\catalogo_cliente_view.dart:64:    final productos = productsProvider.catalogoGeneral;
+lib\\screens\cliente\catalogo_cliente_view.dart:70:    if (!_catalogoFetchAttempted && !productsProvider.isLoadingCatalogo && productos.isEmpty) {
+lib\\screens\cliente\catalogo_cliente_view.dart:90:              decoration: InputDecoration(
+lib\\screens\cliente\catalogo_cliente_view.dart:96:                border: OutlineInputBorder(
+lib\\screens\cliente\catalogo_cliente_view.dart:140:                : productos.isEmpty
+lib\\screens\cliente\catalogo_cliente_view.dart:141:                    ? const Center(child: Text('No hay productos disponibles.', style: TextStyle(color: Colors.grey)))
+lib\\screens\cliente\catalogo_cliente_view.dart:150:                        itemCount: productos.length,
+lib\\screens\cliente\catalogo_cliente_view.dart:152:                          final prod = productos[index];
+lib\\screens\delivery\delivery_profile_page.dart:270:            keyboardType: TextInputType.phone,
+lib\\screens\delivery\delivery_profile_page.dart:277:              decoration: InputDecoration(
+lib\\screens\delivery\delivery_profile_page.dart:279:                border: OutlineInputBorder(
+lib\\screens\delivery\home_page_delivery.dart:230:                        subtitle: 'Buscar productos y comercios',
+lib\\screens\merchant\home_page_merchant.dart:30:            .cargarProductosPorComercio(authProvider.userId!);
+lib\\screens\merchant\home_page_merchant.dart:65:            label: 'Productos',
+lib\\screens\merchant\home_page_merchant.dart:136:                          'Productos',
+lib\\screens\merchant\home_page_merchant.dart:137:                          '${productProvider.productos.length}',
+lib\\screens\merchant\merchant_products_page.dart:38:      'imagenes',
+lib\\screens\merchant\merchant_products_page.dart:87:        title: const Text('Mi Inventario de Productos'),
+lib\\screens\merchant\merchant_products_page.dart:110:          if (productsProvider.misProductos.isEmpty) {
+lib\\screens\merchant\merchant_products_page.dart:113:                'No tienes productos registrados.\n¡Presiona el botón (+) para agregar uno!',
+lib\\screens\merchant\merchant_products_page.dart:127:            itemCount: productsProvider.misProductos.length,
+lib\\screens\merchant\merchant_products_page.dart:129:              final producto = productsProvider.misProductos[index];
+lib\\screens\merchant\merchant_products_page.dart:350:                      decoration: const InputDecoration(labelText: 'Categoría'),
+lib\\screens\merchant\merchant_products_page.dart:370:                      decoration: const InputDecoration(labelText: 'Nombre'),
+lib\\screens\merchant\merchant_products_page.dart:375:                      decoration: const InputDecoration(labelText: 'Descripción'),
+lib\\screens\merchant\merchant_products_page.dart:381:                      decoration: const InputDecoration(labelText: 'Precio'),
+lib\\screens\merchant\merchant_products_page.dart:382:                      keyboardType: TextInputType.number,
+lib\\screens\merchant\merchant_products_page.dart:387:                      decoration: const InputDecoration(labelText: 'Stock'),
+lib\\screens\merchant\merchant_products_page.dart:388:                      keyboardType: TextInputType.number,
+lib\\screens\merchant\products_management_page.dart:23:        title: const Text('Gestión de Productos', style: TextStyle(fontWeight: FontWeight.bold)),
+lib\\screens\merchant\products_management_page.dart:34:          if (productProvider.productos.isEmpty) {
+lib\\screens\merchant\products_management_page.dart:40:            itemCount: productProvider.productos.length,
+lib\\screens\merchant\products_management_page.dart:42:              final producto = productProvider.productos[index];
+lib\\screens\merchant\products_management_page.dart:64:          Text('Aún no tienes productos registrados',
+lib\\screens\merchant\products_management_page.dart:138:        await _apiService.actualizarProducto(producto.id, {
+lib\\screens\merchant\products_management_page.dart:145:          context.read<ProductProvider>().cargarProductosPorComercio(auth.userId!);
+lib\\screens\merchant\products_management_page.dart:168:              TextField(controller: controllers['nombre'], decoration: _inputStyle('Nombre del producto')),
+lib\\screens\merchant\products_management_page.dart:170:              TextField(controller: controllers['descripcion'], decoration: _inputStyle('Descripción'), maxLines: 2),
+lib\\screens\merchant\products_management_page.dart:174:                  Expanded(child: TextField(controller: controllers['precio'], keyboardType: TextInputType.number, decoration: _inputStyle('Precio'))),
+lib\\screens\merchant\products_management_page.dart:176:                  Expanded(child: TextField(controller: controllers['stock'], keyboardType: TextInputType.number, decoration: _inputStyle('Stock'))),
+lib\\screens\merchant\products_management_page.dart:194:  InputDecoration _inputStyle(String label) {
+lib\\screens\merchant\products_management_page.dart:195:    return InputDecoration(
+lib\\screens\merchant\products_management_page.dart:197:      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+lib\\screens\merchant\products_management_page.dart:215:                context.read<ProductProvider>().cargarProductosPorComercio(auth.userId!);
+lib\\screens\merchant\publicar_producto_page.dart:283:                decoration: const InputDecoration(
+lib\\screens\merchant\publicar_producto_page.dart:285:                  border: OutlineInputBorder(),
+lib\\screens\merchant\publicar_producto_page.dart:295:                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+lib\\screens\merchant\publicar_producto_page.dart:296:                      decoration: const InputDecoration(
+lib\\screens\merchant\publicar_producto_page.dart:298:                        border: OutlineInputBorder(),
+lib\\screens\merchant\publicar_producto_page.dart:312:                      keyboardType: TextInputType.number,
+lib\\screens\merchant\publicar_producto_page.dart:313:                      decoration: const InputDecoration(
+lib\\screens\merchant\publicar_producto_page.dart:315:                        border: OutlineInputBorder(),
+lib\\screens\merchant\publicar_producto_page.dart:375:                  decoration: const InputDecoration(
+lib\\screens\merchant\publicar_producto_page.dart:377:                    border: OutlineInputBorder(),
+lib\\screens\merchant\publicar_producto_page.dart:477:                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+lib\\screens\merchant\publicar_producto_page.dart:478:                            decoration: const InputDecoration(
+lib\\screens\merchant\publicar_producto_page.dart:480:                              border: OutlineInputBorder(),
+lib\\screens\merchant_audit_page.dart:53:              decoration: const InputDecoration(
+lib\\screens\merchant_audit_page.dart:56:                border: OutlineInputBorder(),
+lib\\screens\merchant_audit_page.dart:62:              decoration: const InputDecoration(
+lib\\screens\merchant_audit_page.dart:64:                border: OutlineInputBorder(),
+lib\\screens\repartidor\repartidor_home.dart:866:              decoration: InputDecoration(
+lib\\screens\repartidor\repartidor_home.dart:869:                border: OutlineInputBorder(
+lib\\screens\repartidor\repartidor_home.dart:873:                enabledBorder: OutlineInputBorder(
+lib\\services\api_service.dart:85:    'subtotal_productos': pedido.subtotal,
+lib\\services\api_service.dart:220:  Future<List<Producto>> obtenerProductosPorCategoria(String categoriaId) async {
+lib\\services\api_service.dart:221:    print('🚨 [obtenerProductosPorCategoria] Token: ${_dio.options.headers['Authorization']}');
+lib\\services\api_service.dart:222:    print('🚨 [obtenerProductosPorCategoria] URL: ${_dio.options.baseUrl}/productos');
+lib\\services\api_service.dart:223:    final response = await _dio.get('/productos', queryParameters: {
+lib\\services\api_service.dart:227:    print('🚨 [obtenerProductosPorCategoria] Status: ${response.statusCode}');
+lib\\services\api_service.dart:234:  Future<List<Producto>> obtenerProductosPorComercio(String comercianteId) async {
+lib\\services\api_service.dart:235:    print('🚨 [obtenerProductosPorComercio] Token: ${_dio.options.headers['Authorization']}');
+lib\\services\api_service.dart:236:    print('🚨 [obtenerProductosPorComercio] URL: ${_dio.options.baseUrl}/productos?comerciante_id=$comercianteId');
+lib\\services\api_service.dart:237:    final response = await _dio.get('/productos', queryParameters: {
+lib\\services\api_service.dart:240:    print('🚨 [obtenerProductosPorComercio] Status: ${response.statusCode}');
+lib\\services\api_service.dart:247:  Future<List<Producto>> buscarProductos(String query) async {
+lib\\services\api_service.dart:248:    final response = await _dio.get('/productos', queryParameters: {
+lib\\services\api_service.dart:290:    print('🚨 [crearProducto] URL: ${_dio.options.baseUrl}/productos');
+lib\\services\api_service.dart:310:      '/productos',
+lib\\services\api_service.dart:342:        '/productos',
+lib\\services\api_service.dart:364:  Future<void> actualizarProducto(String id, Map<String, dynamic> data) async {
+lib\\services\api_service.dart:365:    print('🚨 [actualizarProducto] Token: ${_dio.options.headers['Authorization']}');
+lib\\services\api_service.dart:366:    print('🚨 [actualizarProducto] URL: ${_dio.options.baseUrl}/productos/$id');
+lib\\services\api_service.dart:367:    final response = await _dio.put('/productos/$id', data: data);
+lib\\services\api_service.dart:368:    print('🚨 [actualizarProducto] Status: ${response.statusCode}');
+lib\\services\api_service.dart:372:    await _dio.delete('/productos/$id');
+lib\\services\api_service.dart:401:        ..['subtotal_productos'] = pedido.subtotal
+lib\\services\api_service.dart:478:    await _dio.put('/pedidos/$pedidoId/estado', data: updateData);
+lib\\ui\cliente\home_cliente_page.dart:256:        decoration: InputDecoration(
+lib\\ui\cliente\home_cliente_page.dart:264:          border: InputBorder.none,
+lib\\widgets\custom_textfield.dart:8:  final TextInputType keyboardType;
+lib\\widgets\custom_textfield.dart:12:  final TextInputAction textInputAction;
+lib\\widgets\custom_textfield.dart:24:    this.keyboardType = TextInputType.text,
+lib\\widgets\custom_textfield.dart:28:    this.textInputAction = TextInputAction.next,
+lib\\widgets\custom_textfield.dart:56:      textInputAction: widget.textInputAction,
+lib\\widgets\custom_textfield.dart:59:      decoration: InputDecoration(
+lib\\widgets\custom_textfield.dart:80:        border: OutlineInputBorder(
+lib\\widgets\custom_textfield.dart:83:        enabledBorder: OutlineInputBorder(
+lib\\widgets\custom_textfield.dart:89:        focusedBorder: OutlineInputBorder(
+lib\\widgets\custom_textfield.dart:96:        errorBorder: OutlineInputBorder(

@@ -1,0 +1,43 @@
+# ========================
+# Backend (Laravel)
+# ========================
+backend/vendor/
+backend/node_modules/
+backend/.env
+backend/.env.backup
+backend/.env.production
+backend/storage/*.key
+backend/storage/pail
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/logs/*.log
+backend/public/build
+backend/public/hot
+backend/public/storage
+backend/.phpunit.result.cache
+backend/.phpunit.cache
+backend/auth.json
+
+# ========================
+# Frontend (Flutter)
+# ========================
+frontend/.dart_tool/
+frontend/.packages
+frontend/.pub-cache/
+frontend/.pub/
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.idea/
+frontend/.metadata
+
+# ========================
+# General
+# ========================
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

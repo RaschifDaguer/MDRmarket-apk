@@ -1,0 +1,44 @@
+﻿C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\order_provider.dart:135: Future<String?> crearPedido(Pedido pedido) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\order_provider.dart:141: return await _apiService.crearPedido(pedido);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\order_provider.dart:148: Future<String?> crearPedidoCompleto(Pedido pedido, List<DetallePedido> detalles, Pago pago) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\order_provider.dart:161: final String? pedidoId = await _apiService.crearPedidoCompleto(pedido, detalles, pago);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\order_provider.dart:178: Future<void> actualizarEstadoPedido(String pedidoId, EstadoPedido nuevoEstado, {String? usuarioId, String? usuarioRol, EstadoPedido? estadoAnterior}) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\order_provider.dart:187: await _apiService.actualizarEstadoPedido(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\order_provider.dart:243: final response = await _apiService.crearCalificacion(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\product_provider.dart:151: _productosRecomendados = await _apiService.obtenerCatalogoPublico(idCategoria: categoriaId);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\product_provider.dart:173: _productos = await _apiService.obtenerProductosPorCategoria(categoriaId);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\product_provider.dart:256: _catalogoGeneral = await _apiService.obtenerCatalogoPublico(idCategoria: idCategoria, buscar: buscar);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\product_provider.dart:269: Future<void> crearCalificacion({
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\product_provider.dart:277: final result = await _apiService.crearCalificacion(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\checkout_page.dart:162: final pedidoId = await orderProvider.crearPedidoCompleto(pedido, detalles, pago);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant_audit_page.dart:29: await FirestoreService.addMerchantAudit(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant_audit_page.dart:83: stream: FirestoreService.merchantAuditLogs(widget.merchantUid),
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\client\cart_page.dart:690: final pedidoId = await apiService.crearPedidoCompleto(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\client\home_page_client.dart:375: final pedidoId = await orderProvider.crearPedidoCompleto(pedido, detalles, pago);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\client\products_list_page.dart:501: await context.read<ProductProvider>().crearCalificacion(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\delivery\delivery_orders_page.dart:245: await provider.actualizarEstadoPedido(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant\merchant_profile_page.dart:37: final comerciante = await _apiService.obtenerComerciante(authProvider.userId!);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant\merchant_profile_page.dart:143: await _apiService.actualizarComercianteDetalles(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant\orders_management_page.dart:206: await provider.actualizarEstadoPedido(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:220: Future<List<Producto>> obtenerProductosPorCategoria(String categoriaId) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:221: print('🚨 [obtenerProductosPorCategoria] Token: ${_dio.options.headers['Authorization']}');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:222: print('🚨 [obtenerProductosPorCategoria] URL: ${_dio.options.baseUrl}/productos');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:227: print('🚨 [obtenerProductosPorCategoria] Status: ${response.statusCode}');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:259: Future<List<Producto>> obtenerCatalogoPublico({int? idCategoria, String? buscar}) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:264: print('🚨 [obtenerCatalogoPublico] URL: ${_dio.options.baseUrl}/catalogo${params.isNotEmpty ? '?$params' : ''}');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:266: print('🚨 [obtenerCatalogoPublico] Status: ${response.statusCode}');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:375: Future<String> crearPedido(Pedido pedido) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:394: Future<String> crearPedidoCompleto(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:418: print('📦 [crearPedidoCompleto] payload final: $payload');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:427: print('⚠️ [crearPedidoCompleto] respuesta sin id: ${response.data}');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:457: Future<void> agregarDetallePedido(String pedidoId, dynamic detalle) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:463: Future<void> actualizarEstadoPedido(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:537: Future<Map<String, dynamic>?> obtenerComerciante(String uid) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:545: Future<Map<String, dynamic>> crearCalificacion({
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:577: Future<void> actualizarComercianteDetalles(String uid, Map<String, dynamic> data) async {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:581: static Future<void> addMerchantAudit(
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:587: await dio.post('/comerciantes/$merchantUid/audit_logs', data: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:594: static Stream<List<Map<String, dynamic>>> merchantAuditLogs(String merchantUid) async* {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:599: final response = await dio.get('/comerciantes/$merchantUid/audit_logs');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\firestore_service.dart:13: static Stream<QuerySnapshot> merchantAuditLogs(String merchantUid) {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\firestore_service.dart:21: static Future<void> addMerchantAudit(String merchantUid, String action,

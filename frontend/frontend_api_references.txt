@@ -1,0 +1,53 @@
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\main.dart:7: import 'screens/auth/login_page.dart';
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\main.dart:88: '/login': (context) => const LoginPage(),
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\products_provider.dart:28: final response = await _api.dio.get('/productos');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\products_provider.dart:101: print('?? [createProduct] URL: ${_api.dio.options.baseUrl}/productos');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\products_provider.dart:104: '/productos',
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\products_provider.dart:168: '/productos/$id',
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\products_provider.dart:210: '/productos/$id',
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\product_provider.dart:3: import '../models/categoria_model.dart';
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\providers\product_provider.dart:112: final response = await _apiService.dio.get('/comerciantes');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\tracking_page.dart:94: final response = await ApiService().dio.get('/pedidos/${widget.pedidoId}/seguimiento-gps');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\auth\login_page.dart:98: // mantener comportamiento previo para clientes/comerciantes
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\auth\splash_screen.dart:30: Navigator.pushReplacementNamed(context, '/login');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\client\profile_page.dart:439: ).pushNamedAndRemoveUntil('/login', (route) => false);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\delivery\delivery_profile_page.dart:329: ).pushNamedAndRemoveUntil('/login', (route) => false);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant\merchant_profile_page.dart:173: Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant\publicar_producto_page.dart:5: import '../../models/categoria_model.dart';
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\screens\merchant\publicar_producto_page.dart:36: final response = await ApiService().dio.get('/categorias');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:5: import '../models/categoria_model.dart';
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:139: final response = await _dio.post('/login', data: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:164: final response = await _dio.post('/register', data: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:185: final response = await _dio.get('/user-profile', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:193: final response = await _dio.patch('/user-profile', data: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:205: final response = await _dio.patch('/users/$uid/upgrade', data: data);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:210: final response = await _dio.get('/categorias', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:222: print('?? [obtenerProductosPorCategoria] URL: ${_dio.options.baseUrl}/productos');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:223: final response = await _dio.get('/productos', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:236: print('?? [obtenerProductosPorComercio] URL: ${_dio.options.baseUrl}/productos?comerciante_id=$comercianteId');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:237: final response = await _dio.get('/productos', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:248: final response = await _dio.get('/productos', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:257: /// Obtiene el catálogo público (endpoint `/catalogo`).
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:264: print('?? [obtenerCatalogoPublico] URL: ${_dio.options.baseUrl}/catalogo${params.isNotEmpty ? '?$params' : ''}');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:265: final response = await _dio.get('/catalogo', queryParameters: params.isEmpty ? null : params);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:290: print('?? [crearProducto] URL: ${_dio.options.baseUrl}/productos');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:310: '/productos',
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:342: '/productos',
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:366: print('?? [actualizarProducto] URL: ${_dio.options.baseUrl}/productos/$id');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:367: final response = await _dio.put('/productos/$id', data: data);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:372: await _dio.delete('/productos/$id');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:377: final response = await _dio.post('/pedidos', data: _pedidoToBackendPayload(pedido));
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:420: final response = await _dio.post('/pedidos', data: payload);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:460: await _dio.post('/pedidos/$pedidoId/detalles', data: payload);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:478: await _dio.put('/pedidos/$pedidoId/estado', data: updateData);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:481: await _dio.post('/pedidos/$pedidoId/historial_estado', data: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:493: final response = await _dio.get('/pedidos/$pedidoId');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:500: print('?? [obtenerPedidosCliente] URL: ${_dio.options.baseUrl}/pedidos?clienteId=$clienteId');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:501: final response = await _dio.get('/pedidos', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:514: final response = await _dio.get('/pedidos', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:526: final response = await _dio.get('/pedidos', queryParameters: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:538: final response = await _dio.get('/comerciantes/$uid');
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:562: final response = await _dio.post('/calificaciones', data: payload);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:578: await _dio.patch('/comerciantes/$uid', data: data);
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:587: await dio.post('/comerciantes/$merchantUid/audit_logs', data: {
+C:\Raschif\5to semestre\proyecto materias ing. sis,soft,prep,proy,sistemas mov\mdrmarket\lib\services\api_service.dart:599: final response = await dio.get('/comerciantes/$merchantUid/audit_logs');

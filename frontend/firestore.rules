@@ -1,0 +1,228 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function profilePath(uid) {
+      return /databases/$(database)/documents/usuarios/$(uid);
+    }
+
+    function orderPath(pedidoId) {
+      return /databases/$(database)/documents/pedidos/$(pedidoId);
+    }
+
+    function hasProfile() {
+      return isSignedIn() && exists(profilePath(request.auth.uid));
+    }
+
+    function userRole() {
+      return get(profilePath(request.auth.uid)).data.rol;
+    }
+
+    function hasRole(role) {
+      return hasProfile() && userRole() == role;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function validSelfRole(role) {
+      return role in ['cliente', 'comerciante', 'repartidor'];
+    }
+
+    function validInitialStatus(role, status) {
+      return (role == 'cliente' && status == 'activo') ||
+        (role in ['comerciante', 'repartidor'] && status == 'verificando');
+    }
+
+    function canAccessOrderData(data) {
+      return isSignedIn() && (
+        data.clienteId == request.auth.uid ||
+        data.comercianteId == request.auth.uid ||
+        data.repartidorId == request.auth.uid ||
+        isAdmin()
+      );
+    }
+
+    function canAccessOrder(pedidoId) {
+      return canAccessOrderData(get(orderPath(pedidoId)).data);
+    }
+
+    function canAccessOrderAfter(pedidoId) {
+      return canAccessOrderData(getAfter(orderPath(pedidoId)).data);
+    }
+
+    match /usuarios/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid) &&
+        request.resource.data.keys().hasOnly([
+          'uid',
+          'email',
+          'nombre',
+          'telefono',
+          'rol',
+          'estado',
+          'fechaCreacion',
+          'activo',
+          'fotoPerfil',
+          'direccion',
+          'fcmToken'
+        ]) &&
+        request.resource.data.uid == uid &&
+        validSelfRole(request.resource.data.rol) &&
+        validInitialStatus(request.resource.data.rol, request.resource.data.estado);
+
+      allow update: if isAdmin() ||
+        (
+          isOwner(uid) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'nombre',
+            'telefono',
+            'fotoPerfil',
+            'direccion',
+            'fcmToken',
+            'ultimoAcceso'
+          ])
+        ) ||
+        (
+          isOwner(uid) &&
+          resource.data.rol == 'cliente' &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rol', 'estado']) &&
+          request.resource.data.rol in ['comerciante', 'repartidor'] &&
+          request.resource.data.estado == 'verificando'
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /productos/{productoId} {
+      allow read: if true;
+
+      allow create: if hasRole('comerciante') &&
+        request.resource.data.comercianteId == request.auth.uid;
+
+      allow update: if isAdmin() ||
+        (
+          hasRole('comerciante') &&
+          resource.data.comercianteId == request.auth.uid &&
+          request.resource.data.comercianteId == resource.data.comercianteId
+        );
+
+      allow delete: if isAdmin() ||
+        (
+          hasRole('comerciante') &&
+          resource.data.comercianteId == request.auth.uid
+        );
+    }
+
+    match /categorias/{categoriaId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /comerciantes/{comercianteId} {
+      allow read: if true;
+      allow create: if isOwner(comercianteId) && hasRole('comerciante');
+      allow update: if isOwner(comercianteId) || isAdmin();
+      allow delete: if isAdmin();
+
+      match /audit_logs/{auditId} {
+        allow read: if isOwner(comercianteId) || isAdmin();
+        allow create: if isOwner(comercianteId) || isAdmin();
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    match /repartidores/{repartidorId} {
+      allow read: if isOwner(repartidorId) || isAdmin();
+      allow create: if isOwner(repartidorId) && hasRole('repartidor');
+      allow update: if isOwner(repartidorId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /pedidos/{pedidoId} {
+      allow read: if canAccessOrderData(resource.data);
+
+      allow create: if hasRole('cliente') &&
+        request.resource.data.clienteId == request.auth.uid &&
+        request.resource.data.estado == 'pendiente';
+
+      allow update: if isAdmin() ||
+        (
+          isSignedIn() &&
+          (
+            resource.data.comercianteId == request.auth.uid ||
+            resource.data.repartidorId == request.auth.uid
+          ) &&
+          request.resource.data.clienteId == resource.data.clienteId &&
+          request.resource.data.comercianteId == resource.data.comercianteId
+        );
+
+      allow delete: if isAdmin();
+
+      match /detalles/{detalleId} {
+        allow read: if canAccessOrder(pedidoId);
+        allow create: if hasRole('cliente') &&
+          canAccessOrderAfter(pedidoId) &&
+          request.resource.data.pedidoId == pedidoId;
+        allow update, delete: if isAdmin();
+      }
+
+      match /historial_estado/{historialId} {
+        allow read: if canAccessOrder(pedidoId);
+        allow create: if isSignedIn() && canAccessOrderAfter(pedidoId);
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    match /pagos/{pagoId} {
+      allow read: if isAdmin() ||
+        (
+          isSignedIn() &&
+          resource.data.pedidoId is string &&
+          get(orderPath(resource.data.pedidoId)).data.clienteId == request.auth.uid
+        );
+
+      allow create: if hasRole('cliente') &&
+        request.resource.data.pedidoId is string &&
+        getAfter(orderPath(request.resource.data.pedidoId)).data.clienteId == request.auth.uid;
+
+      allow update, delete: if isAdmin();
+    }
+
+    match /calificaciones/{calificacionId} {
+      allow read: if true;
+      allow create: if hasRole('cliente') &&
+        request.resource.data.clienteId == request.auth.uid;
+      allow update: if isSignedIn() &&
+        resource.data.clienteId == request.auth.uid &&
+        request.resource.data.clienteId == resource.data.clienteId;
+      allow delete: if isAdmin();
+    }
+
+    match /ubicaciones/{usuarioId} {
+      allow read: if isOwner(usuarioId) || isAdmin();
+      allow write: if isOwner(usuarioId);
+    }
+
+    match /repartidores_ubicacion/{repartidorId} {
+      allow read: if isOwner(repartidorId) || isAdmin();
+      allow write: if isOwner(repartidorId);
+    }
+
+    match /auditoria/{auditId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+  }
+}

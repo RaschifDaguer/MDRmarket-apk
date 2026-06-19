@@ -1,0 +1,117 @@
+Analyzing mdrmarket...                                          
+
+   info - The constant name 'no_verificado' isn't a lowerCamelCase identifier - lib\models\comerciante_model.dart:3:35 - constant_identifier_names
+   info - The constant name 'billetera_digital' isn't a lowerCamelCase identifier - lib\models\pago_model.dart:3:40 - constant_identifier_names
+   info - The constant name 'en_camino' isn't a lowerCamelCase identifier - lib\models\pedido_model.dart:8:3 - constant_identifier_names
+   info - The variable name 'costo_envio' isn't a lowerCamelCase identifier - lib\models\pedido_model.dart:59:16 - non_constant_identifier_names
+   info - The variable name 'costo_envio' isn't a lowerCamelCase identifier - lib\models\pedido_model.dart:77:19 - non_constant_identifier_names
+   info - The variable name 'costo_envio' isn't a lowerCamelCase identifier - lib\models\pedido_model.dart:138:13 - non_constant_identifier_names
+   info - The constant name 'a_pie' isn't a lowerCamelCase identifier - lib\models\repartidor_model.dart:3:43 - constant_identifier_names
+   info - The private field _items could be 'final' - lib\providers\cart_provider.dart:6:21 - prefer_final_fields
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\login_page.dart:45:48 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\auth\login_page.dart:110:48 - use_build_context_synchronously
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\screens\auth\register_page.dart:130:21 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\auth\register_page.dart:184:41 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\auth\register_page.dart:185:48 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\auth\register_page.dart:187:48 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\cart_page.dart:82:57 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\cart_page.dart:146:51 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\client\home_page_client.dart:26:20 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\client\home_page_client.dart:27:7 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\client\home_page_client.dart:29:9 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\home_page_client.dart:51:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\home_page_client.dart:136:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\home_page_client.dart:157:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\home_page_client.dart:183:72 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\home_page_client.dart:235:153 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\screens\client\home_page_client.dart:274:142 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores - lib\screens\client\home_page_client.dart:274:146 - unnecessary_underscores
+   info - Don't use 'BuildContext's across async gaps - lib\screens\client\orders_page.dart:20:28 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\client\orders_page.dart:22:9 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\products_list_page.dart:58:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\profile_page.dart:99:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\client\profile_page.dart:126:51 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\screens\client\profile_page.dart:207:23 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\client\profile_page.dart:237:35 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\client\profile_page.dart:238:42 - use_build_context_synchronously
+warning - Unused import: '../../services/firestore_service.dart' - lib\screens\delivery\delivery_orders_page.dart:6:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\delivery\delivery_orders_page.dart:117:34 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\delivery\delivery_orders_page.dart:168:34 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\delivery\delivery_orders_page.dart:170:41 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\delivery\delivery_profile_page.dart:97:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\delivery\delivery_profile_page.dart:121:51 - deprecated_member_use
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\screens\delivery\delivery_profile_page.dart:135:13 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\delivery\delivery_profile_page.dart:149:51 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\delivery\home_page_delivery.dart:24:28 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\delivery\home_page_delivery.dart:26:9 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\delivery\home_page_delivery.dart:216:50 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps - lib\screens\merchant\home_page_merchant.dart:25:28 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\merchant\home_page_merchant.dart:27:9 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\merchant\home_page_merchant.dart:30:9 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\merchant\home_page_merchant.dart:221:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\merchant\merchant_profile_page.dart:99:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\merchant\merchant_profile_page.dart:122:51 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\merchant_profile_page.dart:154:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\merchant_profile_page.dart:159:41 - use_build_context_synchronously
+warning - Unused import: '../../services/firestore_service.dart' - lib\screens\merchant\orders_management_page.dart:6:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\merchant\orders_management_page.dart:92:34 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\orders_management_page.dart:139:34 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\orders_management_page.dart:141:41 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\merchant\products_management_page.dart:77:41 - deprecated_member_use
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\products_management_page.dart:146:11 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\products_management_page.dart:147:25 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\products_management_page.dart:178:11 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\products_management_page.dart:179:25 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\products_management_page.dart:248:17 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\merchant\products_management_page.dart:249:31 - use_build_context_synchronously
+   info - Don't invoke 'print' in production code - lib\services\firestore_service.dart:29:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\firestore_service.dart:46:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\firestore_service.dart:58:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\firestore_service.dart:70:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:15:7 - avoid_print
+   info - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings - lib\services\location_service.dart:35:9 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:38:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:61:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:75:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:96:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:141:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:160:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\location_service.dart:183:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:23:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:27:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:32:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:35:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:44:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:56:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:69:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:71:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:79:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:81:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:89:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:91:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:99:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:100:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:111:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:113:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:124:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:126:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:136:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\notification_service.dart:138:7 - avoid_print
+   info - The constant name 'COMISION_PLATAFORMA' isn't a lowerCamelCase identifier - lib\services\order_service.dart:7:23 - constant_identifier_names
+   info - The constant name 'COMISION_DELIVERY' isn't a lowerCamelCase identifier - lib\services\order_service.dart:8:23 - constant_identifier_names
+   info - The constant name 'COSTO_ENVIO_BASE' isn't a lowerCamelCase identifier - lib\services\order_service.dart:9:23 - constant_identifier_names
+   info - Don't invoke 'print' in production code - lib\services\order_service.dart:118:7 - avoid_print
+   info - Parameter 'key' could be a super parameter - lib\widgets\custom_button.dart:13:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\widgets\custom_textfield.dart:18:9 - use_super_parameters
+   info - Parameter 'key' could be a super parameter - lib\widgets\merchant_card.dart:8:9 - use_super_parameters
+   info - Unnecessary use of string interpolation - lib\widgets\merchant_card.dart:87:29 - unnecessary_string_interpolations
+   info - Parameter 'key' could be a super parameter - lib\widgets\order_card.dart:9:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\order_card.dart:30:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\order_card.dart:47:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\order_card.dart:139:22 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\widgets\product_card.dart:9:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\product_card.dart:26:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\product_card.dart:52:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\widgets\product_card.dart:69:54 - deprecated_member_use
+
+113 issues found. (ran in 2.5s)
